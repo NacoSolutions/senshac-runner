@@ -17,10 +17,6 @@ class RunnerContractTests(unittest.TestCase):
         return subprocess.run([str(ROOT / "scripts" / name), *args],
             env={**os.environ, **env}, capture_output=True, text=True, timeout=10)
 
-    def test_resolved_lock_passes(self):
-        result = self.run_script("check-devenv-lock")
-        self.assertEqual(result.returncode, 0, result.stderr)
-
     def test_image_build_is_independent_of_developer_environment(self):
         self.assertNotIn("devenv", BUILD_CI_RUNNER.lower())
         self.assertNotIn("check-devenv-lock", BUILD_CI_RUNNER)
@@ -124,34 +120,6 @@ class RunnerContractTests(unittest.TestCase):
         self.assertIn('mktemp "$HOME/.oci-home.XXXXXX"', VERIFY_NIX_BASE)
         self.assertIn('mktemp /tmp/.oci-tmp.XXXXXX', VERIFY_NIX_BASE)
         self.assertIn('mktemp /workspace/.oci-workspace.XXXXXX', VERIFY_NIX_BASE)
-
-    def test_devenv_lock_matches_declared_unstable_input(self):
-        lock = json.loads((ROOT / "devenv.lock").read_text())
-        checker = (ROOT / "scripts/check-devenv-lock").read_text()
-        manifest = (ROOT / "devenv.yaml").read_text()
-        root_inputs = lock["nodes"][lock["root"]]["inputs"]
-        nixpkgs = lock["nodes"]["nixpkgs"]
-        self.assertEqual(lock["version"], 7)
-        self.assertEqual(root_inputs, {"devenv": "devenv", "multiverse": "multiverse",
-            "nixpkgs": "nixpkgs", "roger-navelsaker": "roger-navelsaker"})
-        self.assertIn("url: github:NixOS/nixpkgs/nixpkgs-unstable", manifest)
-        self.assertIn("devenv", lock["nodes"])
-        self.assertNotIn("git-hooks", lock["nodes"])
-        self.assertNotIn("gitignore", lock["nodes"])
-        self.assertEqual(nixpkgs["original"]["owner"], "NixOS")
-        self.assertEqual(nixpkgs["original"]["repo"], "nixpkgs")
-        self.assertEqual(nixpkgs["original"]["ref"], "nixpkgs-unstable")
-        self.assertEqual(nixpkgs["locked"]["owner"], "NixOS")
-        self.assertEqual(nixpkgs["locked"]["repo"], "nixpkgs")
-        self.assertTrue(nixpkgs["locked"]["rev"])
-        self.assertTrue(nixpkgs["locked"]["narHash"])
-        for name, node in lock["nodes"].items():
-            if name != lock["root"] and node["locked"]["type"] != "path":
-                self.assertTrue(node["locked"].get("rev"), name)
-                self.assertTrue(node["locked"].get("narHash"), name)
-        self.assertIn('Object.hasOwn(lock.nodes, name)', checker)
-        self.assertIn('const expectedRootInputs = ["devenv", "multiverse", "nixpkgs", "roger-navelsaker"];', checker)
-        self.assertNotIn("16ec914f6fb6f599ce988427d9d94efddf25fe6d", checker)
 
     def test_smoke_propagates_failures(self):
         with tempfile.TemporaryDirectory() as directory:

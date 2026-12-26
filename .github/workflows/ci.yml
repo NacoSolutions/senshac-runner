@@ -4,8 +4,8 @@ on:
   pull_request:
     paths:
       - '.gitignore'
-      - 'devenv.nix'
-      - 'devenv.lock'
+      - '.den/**'
+      - '.envrc'
       - '.github/workflows/**'
       - 'scripts/**'
       - 'tests/**'
@@ -41,7 +41,6 @@ jobs:
           test -x scripts/verify-ci-runner
           test -x scripts/verify-ci-runner-local
           test -x scripts/act-ci
-      - name: Validate devenv configuration and regression contracts
+      - name: Validate regression contracts
         run: |
-          scripts/check-devenv-lock
           python3 -m unittest discover -s tests -v
