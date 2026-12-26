@@ -1,0 +1,17 @@
+name = "senshac-runner"
+include = ["/workspace/common/main"]
+packages = ["nx.act", "nx.age", "nx.betterleaks", "nx.biome", "nx.chromium", "nx.curl", "nx.nixfmt-rfc-style", "nx.fd", "nx.findutils", "nx.procps", "nx.gnugrep", "nx.gcc", "nx.glibc", "nx.gnutar", "nx.perl", "nx.sops", "nx.typescript-language-server", "nx.unzip", "nx.gzip", "nx.yq", "nx.zellij", "nx.nodejs_24", "nx.cacert"]
+
+[env]
+NODE_ENV = "development"
+
+[hooks]
+on_enter = """
+export PATH="$PWD/scripts:$PATH"
+GCC_RUNTIME_LIB="$(dirname "$(gcc -print-file-name=libstdc++.so.6)")"
+export LD_LIBRARY_PATH="$GCC_RUNTIME_LIB${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+if [ -f package.json ] && [ ! -d node_modules ]; then
+  echo "Installing dependencies..."
+  bun install
+fi
+"""

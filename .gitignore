@@ -1,6 +1,8 @@
 .reference/
 .direnv/
 .devenv/
+.den/.cache
+.den/.gc-root
 .wrangler/
 # build output
 dist/
