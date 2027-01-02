@@ -28,16 +28,20 @@ Warren delivers the branch and pull request.
 
 Use these focused role skills for their corresponding work:
 
-- [Git Workflow](.agents/skills/git-workflow/SKILL.md) for scoped diffs, commits,
-  and delivery checks.
 - [Terrarium Triage](.agents/skills/terrarium-triage/SKILL.md) for selecting one owned, unblocked Seed from the canonical Senshac graph.
-- [Terrarium Triage](.agents/skills/terrarium-triage/SKILL.md) for selecting one owned, unblocked Seed from the canonical Senshac graph.
-- [Managing Environments](.agents/skills/managing-environments/SKILL.md) for
-  devenv, rootless Podman, Act, and producer/consumer validation.
-- [Dependency Hygiene](.agents/skills/dependency-hygiene/SKILL.md) for devenv
-  manifest, lock, and runner dependency checks.
-- [Verification Before Completion](.agents/skills/verification-before-completion/SKILL.md)
-  for bounded documentation/configuration validation and final acceptance.
+- [Runner Environments](.agents/skills/runner-environments/SKILL.md) for
+  rootless Podman image builds, smoke tests, and Act producer/consumer validation.
+- [Runner Dependencies](.agents/skills/runner-dependencies/SKILL.md) for
+  flake, developer-shell manifest, and runner contract checks.
+
+## Checks and delivery
+
+- Before completion, run `python3 -m unittest discover -s tests -v` and
+  `for script in scripts/*; do bash -n "$script"; done`; both must exit zero.
+- Keep `.warren/config.yaml` free of `agentImage`; Warren instances own the agent image.
+- Warren delivers the branch and opens the pull request for runs it dispatches.
+  This is an exception to push-by-default: agents commit locally and do not push
+  or open a PR for Warren-dispatched work.
 
 ## Seeds and Mulch
 
@@ -62,9 +66,8 @@ This repository uses the pinned devenv tools `sd` (Seeds) and `ml` (Mulch).
 Load `.agents/rules/` for Caveman ultra, direct execution, positive phrasing,
 defense in depth, gentle coding, token economy, and llm-shorthand. Load
 `instruction-specificity.md` when authoring agent guidance. Use the local
-`seeds-cli`, `mulch-cli`, `warren-operations`, and
-`verification-before-completion` skills for tracker, expertise, Warren, and
-completion work. Load role-specific skills for the implementation surface.
+`seeds-cli`, `mulch-cli`, and `warren-operations` skills for tracker, expertise,
+and Warren work; run the checks under "Checks and delivery" before completion. Load role-specific skills for the implementation surface.
 
 ## Agent skills
 

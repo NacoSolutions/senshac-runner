@@ -1,14 +1,16 @@
-# Managing Environments
+---
+name: runner-environments
+description: Build, smoke-test, and Act-validate the rootless Podman runner image and its producer/consumer handoff with a clean web checkout.
+---
 
-Use the pinned devenv environment for runner commands and preserve the rootless
-Podman boundary used by CI.
+# Runner Environments
+
+Preserve the rootless Podman boundary used by CI when building, smoke-testing,
+or validating the runner image.
 
 ## Commands
 
 ```bash
-devenv sd ready
-devenv ml prime
-devenv scripts/check-devenv-lock
 CONTAINER_RUNTIME=podman scripts/verify-ci-runner-local senshac-runner:local
 SENSHAC_WEB_REPO=/path/to/clean/web/checkout scripts/act-ci
 ```
@@ -20,6 +22,5 @@ published image.
 
 ## Acceptance checks
 
-- devenv manifest and lock validation exits zero.
 - The local runner build and smoke test exits zero when image tooling is in scope.
 - Act validates the clean web checkout with the selected runner image when CI integration is in scope.
