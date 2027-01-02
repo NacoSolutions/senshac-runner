@@ -6,7 +6,7 @@ Never hand-edit `.seeds/*.jsonl` or `.mulch/expertise/*.jsonl`; always use the `
 
 ## Session lifecycle
 
-- **Start of session**: run `seeds prime` and `mulch prime` (or `mulch prime --files <paths...>`) to load tracker workflow rules and relevant expertise records; run `seeds triage --json` when selecting or ordering ready work.
+- **Start of session**: run `seeds prime` and `mulch prime` (or `mulch prime --files <paths...>`) to load tracker workflow rules and relevant expertise records; run `seeds --format json triage` when selecting or ordering ready work.
 - **Before finishing**: close or file follow-up seeds (`seeds close`, `seeds create --from <id>`), record durable learnings or decisions in Mulch (`mulch learn`, `mulch record <domain> ... --evidence-seeds <id>`), and commit state changes when appropriate (`seeds sync`, `mulch sync`).
 
 ## Conventions (Seeds `seeds`)
@@ -30,8 +30,8 @@ Never hand-edit `.seeds/*.jsonl` or `.mulch/expertise/*.jsonl`; always use the `
 
 ## Triage & prioritization (Seeds `seeds triage` / `seeds priority`)
 
-- **Rank ready work**: `seeds triage --json [--limit <n>]` — ranks unblocked issues using PageRank, betweenness centrality, and critical-path length. Use this when answering "what's ready for agents to pick up?" or choosing the highest-leverage next ticket.
-- **Audit priority vs. topology**: `seeds priority --json` — flags issues whose `P0`–`P4` priority under-weights their blocking impact in the graph.
+- **Rank ready work**: `seeds --format json triage [--limit <n>]` — ranks unblocked issues using PageRank, betweenness centrality, and critical-path length. Use this when answering "what's ready for agents to pick up?" or choosing the highest-leverage next ticket.
+- **Audit priority vs. topology**: `seeds --format json priority` — flags issues whose `P0`–`P4` priority under-weights their blocking impact in the graph.
 
 ## Expertise & outcome tracking (Mulch `mulch`)
 
@@ -47,7 +47,7 @@ Never hand-edit `.seeds/*.jsonl` or `.mulch/expertise/*.jsonl`; always use the `
 
 ## When a skill says "publish to the issue tracker"
 
-Create the issue(s) in Seeds via `seeds create` (wiring any parent plan or blockers via `seeds plan` / `seeds dep add`). When publishing a multi-ticket dependency graph (e.g. `/to-tickets`), run `seeds triage --json` and `seeds priority --json` to verify there are no dependency cycles and priorities align with critical-path blockers. Record accompanying domain or tactical decisions in Mulch with `--evidence-seeds <id>`, and sync `.seeds/` / `.mulch/` per repository commit rules.
+Create the issue(s) in Seeds via `seeds create` (wiring any parent plan or blockers via `seeds plan` / `seeds dep add`). When publishing a multi-ticket dependency graph (e.g. `/to-tickets`), run `seeds --format json triage` and `seeds --format json priority` to verify there are no dependency cycles and priorities align with critical-path blockers. Record accompanying domain or tactical decisions in Mulch with `--evidence-seeds <id>`, and sync `.seeds/` / `.mulch/` per repository commit rules.
 
 ## When a skill says "fetch the relevant ticket"
 
@@ -59,7 +59,7 @@ Used by `/wayfinder`. The **map** is an epic seed + plan with **child** seeds as
 
 - **Map**: `seeds create --type epic --labels wayfinder:map --title "..." --description "..."`, paired with `seeds plan create <map-id>` to track child ordering.
 - **Child ticket**: `seeds create --type task --labels wayfinder:<type> --from <map-id> --title "..." --description "..."` (`wayfinder:research` / `wayfinder:prototype` / `wayfinder:grilling` / `wayfinder:task`), adopted into the map plan via `seeds plan adopt <plan-id> <child-id>`.
-- **Blocking**: `seeds dep add <child-id> <blocker-id>` (verify acyclic structure with `seeds blocked --json` and `seeds triage --json`).
-- **Frontier query**: inspect `seeds plan show <map-id> --json` alongside `seeds ready --label-any wayfinder:research,wayfinder:prototype,wayfinder:grilling,wayfinder:task --json` and `seeds triage --json`; pick the first open, unblocked, unassigned (`status == "open"` and no `assignee`) child by plan order (breaking ties by `seeds triage` score).
+- **Blocking**: `seeds dep add <child-id> <blocker-id>` (verify acyclic structure with `seeds blocked --json` and `seeds --format json triage`).
+- **Frontier query**: inspect `seeds plan show <map-id> --json` alongside `seeds ready --label-any wayfinder:research,wayfinder:prototype,wayfinder:grilling,wayfinder:task --json` and `seeds --format json triage`; pick the first open, unblocked, unassigned (`status == "open"` and no `assignee`) child by plan order (breaking ties by `seeds triage` score).
 - **Claim**: `seeds update <id> --claim --as <agent>`, the session's first write.
 - **Resolve**: append the answer under `## Answer` in the child's description (`seeds update <id> --description "..."`), close with `seeds close <id> --reason "<gist>"`, append a context pointer under `## Decisions so far` on `<map-id>`, and record durable learnings in Mulch (`mulch record <domain> ... --evidence-seeds <id>`).
