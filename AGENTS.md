@@ -23,8 +23,7 @@ focused autonomous changes. Apply positive phrasing, specific instructions,
 defense in depth, gentle coding, direct execution, and token economy. Inspect
 the smallest relevant surface, preserve adjacent behavior, and keep edits
 limited to the named objective and files. Use repository tools and local
-conventions, run a focused quality gate, and commit the completed change;
-Warren delivers the branch and pull request.
+conventions, run a focused quality gate, and commit the completed change.
 
 Use these focused role skills for their corresponding work:
 
@@ -39,9 +38,6 @@ Use these focused role skills for their corresponding work:
 - Before completion, run `python3 -m unittest discover -s tests -v` and
   `for script in scripts/*; do bash -n "$script"; done`; both must exit zero.
 - Keep `.warren/config.yaml` free of `agentImage`; Warren instances own the agent image.
-- Warren delivers the branch and opens the pull request for runs it dispatches.
-  This is an exception to push-by-default: agents commit locally and do not push
-  or open a PR for Warren-dispatched work.
 
 ## Seeds and Mulch
 
