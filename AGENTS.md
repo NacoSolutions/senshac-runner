@@ -18,16 +18,8 @@ to every focused change. The principles are direct execution, instruction
 specificity, positive phrasing, defense in depth, gentle coding, and token
 economy.
 
-Use [Bounded Warren Task](.agents/skills/bounded-warren-task/SKILL.md) for
-focused autonomous changes. Apply positive phrasing, specific instructions,
-defense in depth, gentle coding, direct execution, and token economy. Inspect
-the smallest relevant surface, preserve adjacent behavior, and keep edits
-limited to the named objective and files. Use repository tools and local
-conventions, run a focused quality gate, and commit the completed change.
-
 Use these focused role skills for their corresponding work:
 
-- [Terrarium Triage](.agents/skills/terrarium-triage/SKILL.md) for selecting one owned, unblocked Seed from the canonical Senshac graph.
 - [Runner Environments](.agents/skills/runner-environments/SKILL.md) for
   rootless Podman image builds, smoke tests, and Act producer/consumer validation.
 - [Runner Dependencies](.agents/skills/runner-dependencies/SKILL.md) for
@@ -61,9 +53,8 @@ This repository uses the pinned devenv tools `sd` (Seeds) and `ml` (Mulch).
 
 Load `.agents/rules/` for Caveman ultra, direct execution, positive phrasing,
 defense in depth, gentle coding, token economy, and llm-shorthand. Load
-`instruction-specificity.md` when authoring agent guidance. Use the local
-`seeds-cli`, `mulch-cli`, and `warren-operations` skills for tracker, expertise,
-and Warren work; run the checks under "Checks and delivery" before completion. Load role-specific skills for the implementation surface.
+`instruction-specificity.md` when authoring agent guidance. Run the checks under
+"Checks and delivery" before completion. Load role-specific skills for the implementation surface.
 
 ## Agent skills
 

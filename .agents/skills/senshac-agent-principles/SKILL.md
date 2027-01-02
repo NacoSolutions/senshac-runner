@@ -48,7 +48,6 @@ for name in ('direct execution', 'instruction specificity', 'positive phrasing',
     assert f'## {name.title()}' in principles
 config = yaml.safe_load((root / '.warren/config.yaml').read_text())
 assert not {'agentImage', 'defaultProvider', 'defaultModel'} & config.keys()
-assert (root / '.agents/skills/bounded-warren-task/SKILL.md').is_file()
 print('guidance and centrally-owned Warren configuration validated')
 PY
 ```
