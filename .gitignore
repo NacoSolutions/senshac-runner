@@ -36,7 +36,8 @@ secrets/**/*.pem
 .DS_Store
 # jetbrains setting folder
 .idea/
-.claude/
+.claude/*
+!.claude/skills
 # optimized images (generated at build)
 public/_optimized/
 media/processed/
