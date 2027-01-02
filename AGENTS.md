@@ -33,19 +33,19 @@ Use these focused role skills for their corresponding work:
 
 ## Seeds and Mulch
 
-This repository uses the pinned devenv tools `sd` (Seeds) and `ml` (Mulch).
+This repository uses the pinned devenv tools `seeds` (Seeds) and `mulch` (Mulch).
 
-- Run `sd prime` at session start or after context compaction; use `sd ready`
+- Run `seeds prime` at session start or after context compaction; use `seeds ready`
   to find unblocked work. Track work with Seeds rather than ad hoc task files.
-- Run `ml prime` at session start to load relevant project expertise. Before
-  finishing a task, use `ml record` for durable conventions, decisions, or
+- Run `mulch prime` at session start to load relevant project expertise. Before
+  finishing a task, use `mulch record` for durable conventions, decisions, or
   failures that future agents should know.
 - Keep `.seeds/`, `.mulch/`, and their merge-union entries in `.gitattributes`
   under version control. Run the commands through the project devenv environment
-  (`devenv sd ...` / `devenv ml ...`) when the host does not provide them directly.
-- On a fresh checkout, bootstrap with `sd init` and `ml init`, then create or
-  claim work with `sd create`/`sd update`; validate both stores with `sd doctor`
-  and `ml validate` before committing tracker changes.
+  (`devenv seeds ...` / `devenv mulch ...`) when the host does not provide them directly.
+- On a fresh checkout, bootstrap with `seeds init` and `mulch init`, then create or
+  claim work with `seeds create`/`seeds update`; validate both stores with `seeds doctor`
+  and `mulch validate` before committing tracker changes.
 - Runner-image work must preserve the producer/consumer boundary: this repo
   produces the image, while the web checkout consumes an immutable image digest.
 
@@ -60,12 +60,12 @@ defense in depth, gentle coding, token economy, and llm-shorthand. Load
 
 ### Issue tracker
 
-Issues, specs, and plans are tracked git-natively in Seeds (`sd`, `.seeds/`), analyzed and prioritized across dependency graphs with Terrarium (`tr` / `terrarium`), and paired with Mulch (`ml`, `.mulch/`) for structured expertise, decisions, and outcomes. See `docs/agents/issue-tracker.md`.
+Issues, specs, and plans are tracked git-natively in Seeds (`seeds`, `.seeds/`), analyzed and prioritized across dependency graphs with Terrarium (`terrarium`), and paired with Mulch (`mulch`, `.mulch/`) for structured expertise, decisions, and outcomes. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
-Default five-role triage label vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`) applied via `sd label` and ranked with `tr triage` / `tr priority`. See `docs/agents/triage-labels.md`.
+Default five-role triage label vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`) applied via `seeds label` and ranked with `terrarium triage` / `terrarium priority`. See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
-Single-context layout (`GLOSSARY.md` + `docs/adr/` at the repo root), paired with Mulch (`ml prime` / `ml query` / `ml record`) for structured conventions and decisions. See `docs/agents/domain.md`.
+Single-context layout (`GLOSSARY.md` + `docs/adr/` at the repo root), paired with Mulch (`mulch prime` / `mulch query` / `mulch record`) for structured conventions and decisions. See `docs/agents/domain.md`.
